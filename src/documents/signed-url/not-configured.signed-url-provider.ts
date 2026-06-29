@@ -14,6 +14,6 @@ export class NotConfiguredSignedUrlProvider implements SignedUrlProvider {
   }
 
   async getSignedUrl(_req: SignedUrlRequest): Promise<SignedUrlResponse> {
-    throw new Error('Signed URL provider is not configured.');
+    throw new Error('not configured');
   }
 }
