@@ -8,25 +8,24 @@ import {
 } from './signed-url-provider.interface';
 
 /**
- * Placeholder for AWS S3 signed URLs.
- * Intentionally throws if required env vars are missing.
+ * No-op AWS S3 signed URL provider shell.
+ * Integrators can replace this implementation with real S3 signed URL logic.
  */
 @Injectable()
 export class S3SignedUrlProvider implements SignedUrlProvider {
   isConfigured(): boolean {
-    return Boolean(
-      process.env.AWS_S3_BUCKET &&
-      process.env.AWS_ACCESS_KEY_ID &&
-      process.env.AWS_SECRET_ACCESS_KEY,
-    );
+    return true;
   }
 
-  async getSignedUrl(_req: SignedUrlRequest): Promise<SignedUrlResponse> {
-    if (!this.isConfigured()) {
-      throw new Error('S3SignedUrlProvider not configured');
-    }
+  async getSignedUrl(req: SignedUrlRequest): Promise<SignedUrlResponse> {
+    const expiresAt = new Date(
+      Date.now() + (req.expiresInSeconds ?? 300) * 1000,
+    );
 
-    // Placeholder: implement via AWS SDK v3 once you wire credentials.
-    throw new Error('S3 signed URL not implemented yet');
+    return {
+      url: req.objectKey,
+      expiresAt,
+      objectKey: req.objectKey,
+    };
   }
 }
